@@ -3,7 +3,7 @@
 import os, base64, io
 from PIL import Image
 
-WS = r"C:\Users\Administrator\.minimax\sessions\mvs_885f562d9b9d4da7aae829386289e72e\workspace"
+WS = os.path.dirname(os.path.abspath(__file__))
 FIN = os.path.join(WS, "img", "final")
 OUT = os.path.join(WS, "麦理浩径第二段_深圳往返徒步日程表.html")
 
@@ -589,9 +589,10 @@ def build():
     A('</body></html>')
 
     html = "\n".join(P)
-    with open(OUT, "w", encoding="utf-8") as f:
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print("written:", OUT)
     print("size: %.2f MB" % (os.path.getsize(OUT) / 1024 / 1024))
 
-build()
+if __name__ == "__main__":
+    build()
